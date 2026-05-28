@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Weather App</title>
+  </head>
+  <body>
+    <div class="app">
+      <div class="input-block">
+        <input type="text" placeholder="Etsi kaupunkia" />
+        <button><img src="img/search.png" /></button>
+      </div>
+      <div class="error">
+        <p>Kaupunkia ei löytynyt. Yritä uudelleen!</p>
+      </div>
+      <div class="show-container">
+        <div class="city-details">
+          <h2 id="city"></h2>
+          <span id="date"></span>
+        </div>
+        <div class="weather">
+          <img src="img/drizzle.png" class="weather-icon" />
+          <h1 class="temp" id="temp"></h1>
+          <h3 id="feels"></h3>
+        </div>
+        <div class="details">
+          <div class="left">
+            <img src="img/humidity.png" />
+            Kosteus
+            <h4 id="humidity"></h4>
+          </div>
+          <div class="right">
+            <img src="img/wind.png" />
+            Tuuli
+            <h4 id="wind"></h4>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const date = document.querySelector("#date");
+      const input = document.querySelector("input");
+      const button = document.querySelector("button");
+      const apiKey = "YOUR_API_KEY_HERE";
+      const apiUrl =
+        "https://api.openweathermap.org/data/2.5/weather?units=metric&lang=fi";
+      const cityElement = document.querySelector("#city");
+      const temp = document.querySelector("#temp");
+      const feels = document.querySelector("#feels");
+      const humidity = document.querySelector("#humidity");
+      const wind = document.querySelector("#wind");
+      const weatherIcon = document.querySelector(".weather-icon");
+
+      const today = new Date();
+      const formattedDate = today.toLocaleDateString("fi-Fi", {
+        day: "numeric",
+        month: "long",
+        weekday: "long",
+      });
+      date.innerText = formattedDate;
+
+      async function checkWeather(cityName) {
+        const response = await fetch(`${apiUrl}&q=${cityName}&appid=${apiKey}`);
+
+        if (response.status == 404) {
+          document.querySelector(".error").style.display = "block";
+          document.querySelector(".show-container").style.display = "none";
+        } else {
+          let data = await response.json();
+
+          const iconCode = data.weather[0].icon;
+
+          cityElement.innerHTML = data.name;
+          temp.innerHTML = Math.round(data.main.temp) + "°";
+          feels.innerHTML = `Tuntuu iholla ${Math.round(data.main.feels_like)}°`;
+          humidity.innerHTML = data.main.humidity + "%";
+          wind.innerHTML = Math.round(data.wind.speed) + " m/s";
+
+          if (iconCode === "02d" || iconCode === "02n") {
+            weatherIcon.src = "img/partly-clouds.png";
+          } else if (data.weather[0].main === "Clear") {
+            weatherIcon.src = "img/sunny.png";
+          } else if (data.weather[0].main === "Clouds") {
+            weatherIcon.src = "img/cloudy.png";
+          } else if (data.weather[0].main === "Rain") {
+            weatherIcon.src = "img/rain.png";
+          } else if (data.weather[0].main === "Drizzle") {
+            weatherIcon.src = "img/drizzle.png";
+          } else if (data.weather[0].main === "Snow") {
+            weatherIcon.src = "img/snow.png";
+          } else if (data.weather[0].main === "Thunderstorm") {
+            weatherIcon.src = "img/lightning.png";
+          } else if (
+            data.weather[0].main === "Fog" ||
+            data.weather[0].main === "Mist"
+          ) {
+            weatherIcon.src = "img/fog.png";
+          }
+
+          document.querySelector(".show-container").style.display = "block";
+          document.querySelector(".error").style.display = "none";
+        }
+      }
+
+      button.addEventListener("click", () => {
+        if (input.value.trim() === "") {
+          alert("Enter a city");
+        } else {
+          checkWeather(input.value);
+
+          input.value = "";
+        }
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          checkWeather(input.value);
+          input.value = "";
+        }
+      });
+    </script>
+  </body>
+</html>

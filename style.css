@@ -1,0 +1,140 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+body {
+  background: #120101;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app {
+  padding: 20px 20px;
+  width: 100%;
+  margin: 20px;
+  max-width: 400px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #7dbaf7;
+  background: linear-gradient(180deg, #2d7bef 0%, #4e9af3 50%, #a7d8ff 100%);
+}
+.input-block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto;
+  gap: 10px;
+  width: 100%;
+}
+.input-block input {
+  padding: 12px;
+  border-radius: 50px;
+  border: 0;
+  outline: 0;
+  background: #eee;
+  font-size: 16px;
+  color: #555;
+  max-width: 300px;
+  min-width: 0;
+  flex: 1;
+}
+
+.input-block button {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  outline: 0;
+  border: 0;
+  background: #eee;
+  cursor: pointer;
+}
+.input-block button:hover {
+  background: #fff;
+}
+.input-block button img {
+  width: 23px;
+}
+.error {
+  color: #970f0f;
+  font-size: 14px;
+  margin: -15px 0 0;
+  display: none;
+}
+.city-details {
+  margin-bottom: 30px;
+  text-align: center;
+}
+.city-details h2 {
+  color: #fff;
+  margin-bottom: 5px;
+  font-size: 40px;
+}
+.city-details span {
+  color: #fff;
+  opacity: 0.5;
+}
+.show-container {
+  display: none;
+}
+
+.weather {
+  padding: 20px;
+  margin: 0;
+  text-align: center;
+  background: #7dbaf7;
+  border-radius: 20px;
+}
+.weather img {
+  width: 120px;
+}
+.weather h1 {
+  color: #fff;
+  font-size: 80px;
+  font-weight: 600;
+}
+.weather h3 {
+  color: #fff;
+  font-weight: 400;
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+.details {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  margin: 20px 0 10px;
+}
+.details .left,
+.details .right {
+  background: rgba(255, 255, 255, 0.14);
+  width: 170px;
+  height: 130px;
+  border-radius: 20px;
+  color: #fff;
+  opacity: 0.7;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.details .left img {
+  width: 35px;
+}
+
+.details img {
+  width: 50px;
+  margin-bottom: 5px;
+}
+.details h4 {
+  font-size: 23px;
+  margin-top: 10px;
+}
